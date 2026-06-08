@@ -1,3 +1,17 @@
+function openCertModal(card) {
+    const img = card.querySelector('img');
+    const title = card.querySelector('p').textContent;
+    document.getElementById('certModalImg').src = img.src;
+    document.getElementById('certModalTitle').textContent = title;
+    document.getElementById('certModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCertModal() {
+    document.getElementById('certModal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
     /* ==============================
@@ -338,6 +352,62 @@ document.addEventListener('DOMContentLoaded', () => {
                         btn.style.background = '';
                     }, 3000);
                 });
+        });
+    }
+
+    /* ==============================
+       Certificate Lightbox
+       ============================== */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCertModal();
+    });
+
+    /* ==============================
+       Certificate Strip — Overlay + Marquee + Arrows + Drag
+       ============================== */
+    const strip   = document.getElementById('certStrip');
+    const prevBtn = document.getElementById('certPrev');
+    const nextBtn = document.getElementById('certNext');
+
+    if (strip) {
+        // Clone track for seamless loop
+        const track = strip.querySelector('.cert-track');
+        const clone = track.cloneNode(true);
+        clone.querySelectorAll('.cert-preview-card').forEach(c => c.removeAttribute('onclick'));
+        clone.setAttribute('aria-hidden', 'true');
+        strip.appendChild(clone);
+
+        const CARD_WIDTH = 200 + 16;
+
+        // Arrow buttons — pause marquee, scroll manually, resume after 2.5s
+        nextBtn && nextBtn.addEventListener('click', () => {
+            strip.classList.add('dragging');
+            strip.scrollLeft += CARD_WIDTH;
+            clearTimeout(strip._resumeTimer);
+            strip._resumeTimer = setTimeout(() => strip.classList.remove('dragging'), 2500);
+        });
+
+        prevBtn && prevBtn.addEventListener('click', () => {
+            strip.classList.add('dragging');
+            strip.scrollLeft -= CARD_WIDTH;
+            clearTimeout(strip._resumeTimer);
+            strip._resumeTimer = setTimeout(() => strip.classList.remove('dragging'), 2500);
+        });
+
+        // Drag to scroll
+        let isDown = false, startX, scrollLeft;
+        strip.addEventListener('mousedown', (e) => {
+            isDown = true;
+            strip.classList.add('dragging');
+            startX = e.pageX - strip.offsetLeft;
+            scrollLeft = strip.scrollLeft;
+        });
+        strip.addEventListener('mouseleave', () => { isDown = false; strip.classList.remove('dragging'); });
+        strip.addEventListener('mouseup',    () => { isDown = false; strip.classList.remove('dragging'); });
+        strip.addEventListener('mousemove',  (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            strip.scrollLeft = scrollLeft - (e.pageX - strip.offsetLeft - startX);
         });
     }
 
