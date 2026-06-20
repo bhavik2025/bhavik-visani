@@ -714,6 +714,10 @@
                                                 <stop offset="0%" stop-color="#06b6d4"/>
                                                 <stop offset="100%" stop-color="#3b82f6"/>
                                             </linearGradient>
+                                            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#3b82f6"/>
+                                                <stop offset="100%" stop-color="#8b5cf6"/>
+                                            </linearGradient>
                                         </defs>
                                         <path class="shield-path" d="M50 5 L90 20 L90 55 Q90 85 50 110 Q10 85 10 55 L10 20 Z"/>
                                     </svg>
@@ -755,6 +759,50 @@
                     </div>
                 </div>
                 <!-- Project 5 -->
+                <!-- Project: AI Resume Analyzer -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="proj-anim">
+                            <div class="resume-scene">
+                                <div class="resume-doc">
+                                    <div class="resume-line rl-title"></div>
+                                    <div class="resume-line rl-short"></div>
+                                    <div class="resume-line"></div>
+                                    <div class="resume-line rl-med"></div>
+                                    <div class="resume-line"></div>
+                                    <div class="resume-line rl-short"></div>
+                                    <div class="resume-scan-beam"></div>
+                                </div>
+                                <div class="resume-score-ring">
+                                    <svg viewBox="0 0 36 36" class="score-svg">
+                                        <circle class="score-bg" cx="18" cy="18" r="15"/>
+                                        <circle class="score-fill" cx="18" cy="18" r="15"/>
+                                    </svg>
+                                    <span class="score-num">87</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>AI-Powered Resume Analyzer</h3>
+                        <p>Serverless cloud app where users upload a PDF resume and receive an AI-generated score (0–100), skill gap analysis, and email report — delivered in under 30 seconds. Built on AWS with an event-driven pipeline: S3 → Lambda → Textract → Bedrock (Claude Haiku) → DynamoDB → SES.</p>
+                        <div class="project-tech">
+                            <span>Next.js 14</span>
+                            <span>AWS Lambda</span>
+                            <span>Amazon Bedrock</span>
+                            <span>Textract</span>
+                            <span>DynamoDB</span>
+                            <span>AWS CDK</span>
+                            <span>Cognito</span>
+                            <span>S3</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/bhavik2025" target="_blank" class="btn btn-outline btn-sm"><i class="ph ph-github-logo"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIHITI -->
                 <div class="project-card">
                     <div class="project-image">
                         <div class="proj-anim">

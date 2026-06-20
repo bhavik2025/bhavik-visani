@@ -1632,6 +1632,110 @@ h1, h2, h3, h4 {
     filter:drop-shadow(0 0 4px #ef4444);
 }
 
+/* Resume Analyzer Scene */
+.resume-scene {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.resume-doc {
+    width: 62px;
+    background: var(--surface-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.resume-line {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-color);
+    width: 100%;
+    animation: rl-shimmer 2.5s ease-in-out infinite;
+}
+.rl-title  { height: 6px; background: linear-gradient(90deg,#3b82f6,#8b5cf6); width: 80%; animation: none; }
+.rl-short  { width: 55%; }
+.rl-med    { width: 70%; animation-delay: 0.3s; }
+.resume-line:nth-child(5) { animation-delay: 0.6s; }
+.resume-line:nth-child(6) { width: 60%; animation-delay: 0.9s; }
+
+@keyframes rl-shimmer {
+    0%,100% { opacity: 0.4; }
+    50%      { opacity: 1; }
+}
+
+.resume-scan-beam {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #06b6d4, transparent);
+    top: 0;
+    animation: scan-beam 2s linear infinite;
+    box-shadow: 0 0 6px #06b6d4;
+}
+
+@keyframes scan-beam {
+    0%   { top: 0%; opacity: 1; }
+    90%  { top: 100%; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Score ring */
+.resume-score-ring {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.score-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-bg {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 3;
+}
+
+.score-fill {
+    fill: none;
+    stroke: url(#scoreGrad);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 94.2;
+    stroke-dashoffset: 94.2;
+    animation: score-fill-anim 2s ease forwards 0.5s;
+}
+
+@keyframes score-fill-anim {
+    to { stroke-dashoffset: 12; } /* ~87% filled */
+}
+
+.score-num {
+    position: absolute;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--gradient-main);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease infinite;
+}
+
 /* Shield Scene — ChainShield */
 .shield-scene { display:flex; flex-direction:column; align-items:center; gap:8px; }
 
